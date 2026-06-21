@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Rubik', sans-serif; background: #FAF6F1; color: #2C1A14; }
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height: 100vh; font-family: 'Rubik', sans-serif; color: #2C1A14; background: #FAF6F1; display: flex; flex-direction: column;">
+
+  <!-- NAV -->
+  <nav style="background: rgba(250,246,241,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #EDD5CC; padding: 0 40px; flex-shrink: 0;">
+    <div style="max-width: 900px; margin: 0 auto; height: 64px; display: flex; align-items: center;">
+      <div>
+        <div style="font-size: 20px; font-weight: 800; color: #2C1A14; letter-spacing: -0.5px; line-height: 1.1;">אילנדית</div>
+        <div style="font-size: 9px; font-weight: 500; color: #B8918A; letter-spacing: 2.5px; text-transform: uppercase;">מיקרובליידינג · ראשון לציון</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 40px;">
+    <div style="max-width: 560px; width: 100%; text-align: center; animation: fadeUp 0.5s ease forwards;">
+
+      <!-- Check icon -->
+      <div style="width: 88px; height: 88px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; animation: checkPop 0.55s ease forwards;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <!-- Headline -->
+      <h1 style="font-size: 40px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; letter-spacing: -1px;">תודה, את מדהימה!</h1>
+      <p style="font-size: 18px; color: #7A5E58; line-height: 1.75; margin-bottom: 48px; text-wrap: pretty;">
+        קיבלנו את כל התשובות שלך. אילנדית תחזור אלייך תוך 24 שעות לשיחת אפיון קצרה ואישית.<br>
+        בינתיים, מוזמנת להכיר אותנו קצת יותר.
+      </p>
+
+      <!-- Cards -->
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+
+        <!-- Instagram card -->
+        <a href="https://instagram.com/ilandit" target="_blank" style="text-decoration: none; display: flex; align-items: center; gap: 18px; background: white; border-radius: 16px; padding: 22px 26px; border: 1.5px solid #EDD5CC; box-shadow: 0 2px 16px rgba(44,26,20,0.06); cursor: pointer; transition: box-shadow 0.2s, border-color 0.2s;" style-hover="border-color: #B06B58; box-shadow: 0 4px 24px rgba(176,107,88,0.14);">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div style="text-align: right; flex: 1;">
+            <div style="font-size: 16px; font-weight: 700; color: #2C1A14; margin-bottom: 3px;">עקבי אחרינו באינסטגרם</div>
+            <div style="font-size: 13px; color: #B8918A;">תוצאות, טיפים ועדויות מהחיים. ממש מהסטודיו.</div>
+          </div>
+          <div style="color: #B06B58; font-size: 20px; flex-shrink: 0;">←</div>
+        </a>
+
+        <!-- WhatsApp card -->
+        <a href="https://wa.me/972500000000?text=היי+אילנדית+השארתי+פרטים+באתר+ומילאתי+את+השאלון" target="_blank" style="text-decoration: none; display: flex; align-items: center; gap: 18px; background: white; border-radius: 16px; padding: 22px 26px; border: 1.5px solid #EDD5CC; box-shadow: 0 2px 16px rgba(44,26,20,0.06); cursor: pointer; transition: box-shadow 0.2s, border-color 0.2s;" style-hover="border-color: #25D366; box-shadow: 0 4px 24px rgba(37,211,102,0.12);">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #25D366; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M11.893 2C6.45 2 2.003 6.447 2.003 11.89c0 1.77.457 3.506 1.326 5.039L2 22l5.233-1.307a9.893 9.893 0 0 0 4.66 1.177h.004C17.34 21.87 22 17.422 22 11.98 22 6.447 17.336 2 11.893 2zm0 18.13c-1.517 0-3.003-.41-4.298-1.183l-.308-.183-3.105.776.816-2.98-.2-.317a8.185 8.185 0 0 1-1.255-4.353c0-4.524 3.682-8.206 8.207-8.206 4.525 0 8.207 3.682 8.207 8.206 0 4.524-3.682 8.206-8.207 8.206h-.058z"/>
+            </svg>
+          </div>
+          <div style="text-align: right; flex: 1;">
+            <div style="font-size: 16px; font-weight: 700; color: #2C1A14; margin-bottom: 3px;">שלחי לנו וואטסאפ</div>
+            <div style="font-size: 13px; color: #B8918A;">אפשר גם לפנות ישירות. נשמח לשמוע ממך.</div>
+          </div>
+          <div style="color: #25D366; font-size: 20px; flex-shrink: 0;">←</div>
+        </a>
+
+      </div>
+
+      <!-- Reassurance -->
+      <div style="background: #F5EAE5; border-radius: 14px; padding: 24px 28px;">
+        <p style="font-size: 15px; color: #7A5E58; line-height: 1.8; text-wrap: pretty;">
+          לא צריך לעשות שום דבר נוסף. אילנדית תחזור אלייך בהקדם לשיחה קצרה, ממוקדת ובחינם לגמרי.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background: #2C1A14; padding: 32px 40px; flex-shrink: 0;">
+    <div style="max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <div style="font-size: 16px; font-weight: 800; color: #EDD5CC;">אילנדית</div>
+        <div style="font-size: 9px; font-weight: 500; color: #7A5E58; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px;">מיקרובליידינג · ראשון לציון</div>
+      </div>
+      <div style="color: #4A332C; font-size: 12px;">© 2025 אילנדית · כל הזכויות שמורות</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
