@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Rubik', sans-serif; background: #FAF6F1; color: #2C1A14; }
+input, textarea, select, button { font-family: 'Rubik', sans-serif; }
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes staggerFadeUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height: 100vh; font-family: 'Rubik', sans-serif; color: #2C1A14; background: #FAF6F1;">
+
+  <!-- NAV -->
+  <nav style="background: rgba(250,246,241,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #EDD5CC; padding: 0 40px; position: sticky; top: 0; z-index: 100;">
+    <div style="max-width: 900px; margin: 0 auto; height: 64px; display: flex; align-items: center;">
+      <div>
+        <div style="font-size: 20px; font-weight: 800; color: #2C1A14; letter-spacing: -0.5px;">אילנדית</div>
+        <div style="font-size: 9px; font-weight: 500; color: #B8918A; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 1px;">מיקרובליידינג</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROFILE INTRO SECTION -->
+  <section style="background: linear-gradient(180deg, #F5EAE5 0%, #FAF6F1 100%); padding: 56px 40px 48px; text-align: center;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      
+      <!-- Profile image placeholder -->
+      <div style="margin-bottom: 28px; animation: staggerFadeUp 0.6s ease-out 0.1s both;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #E8C5B8 0%, #F0DDD6 100%); margin: 0 auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(44,26,20,0.1);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8918A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.25; animation: staggerFadeUp 0.6s ease-out 0.2s both;">מעולה, קיבלתי את הפרטים שלך!</h1>
+      <p style="font-size: 17px; color: #7A5E58; line-height: 1.75; margin-bottom: 8px; text-wrap: pretty; animation: staggerFadeUp 0.6s ease-out 0.3s both;">עכשיו אני רוצה להכיר אותך יותר.</p>
+      <p style="font-size: 15px; color: #B8918A; line-height: 1.7; animation: staggerFadeUp 0.6s ease-out 0.4s both;">יש לי שאלות קצרות שיעזרו לי להתאים את כל דבר בדיוק לך.</p>
+
+    </div>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <section style="background: #FAF6F1; padding: 24px 40px; border-bottom: 1px solid #EDD5CC; position: sticky; top: 64px; z-index: 50;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+        <span style="font-size: 13px; color: #B8918A; font-weight: 600;">שאלה {{ currentQ }} מתוך 9</span>
+        <span style="font-size: 13px; color: #B8918A;">{{ progressPct }}%</span>
+      </div>
+      <div style="height: 6px; background: #EDD5CC; border-radius: 99px; overflow: hidden;">
+        <div style="height: 100%; background: #B06B58; border-radius: 99px; width: {{ progressWidth }}; transition: width 0.4s ease;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONNAIRE -->
+  <section style="background: #FAF6F1; padding: 48px 40px 80px;">
+    <div style="max-width: 640px; margin: 0 auto;">
+
+      <sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; animation: fadeUp 0.5s ease forwards;">
+          <div style="width: 72px; height: 72px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; animation: checkPop 0.4s ease forwards;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 14px;">תודה! קיבלתי את הכל.</h3>
+          <p style="font-size: 17px; color: #7A5E58; line-height: 1.75;">אחזור אלייך בהקדם. מחכה לדבר איתך!</p>
+        </div>
+      </sc-if>
+
+      <!-- Q1 -->
+      <sc-if value="{{ showQ1 }}" hint-placeholder-val="{{ true }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">👁️</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">מה המצב של הגבות שלך היום?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ1_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q1border0 }}; background: {{ q1bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q1hoverBg0 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">גבות דלילות מאוד, כמעט אין שיעורות</div>
+            <div onClick="{{ selectQ1_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q1border1 }}; background: {{ q1bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q1hoverBg1 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">גבות חצי-חצי, יש קצת אבל לא מספיק</div>
+            <div onClick="{{ selectQ1_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q1border2 }}; background: {{ q1bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q1hoverBg2 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">גבות לא סימטריות, צד אחד שונה מהשני</div>
+            <div onClick="{{ selectQ1_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q1border3 }}; background: {{ q1bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q1hoverBg3 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">גבות שנשרו עם השנים או מהפינצטה</div>
+            <div onClick="{{ selectQ1_4 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q1border4 }}; background: {{ q1bg4 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q1hoverBg4 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">אין לי גבות בכלל</div>
+          </div>
+          <button onClick="{{ nextFromQ1 }}" style="margin-top: 32px; width: 100%; background: #A85844; color: white; border: none; border-radius: 12px; padding: 18px 24px; font-size: 17px; font-weight: 700; cursor: pointer; opacity: 1; transition: all 0.2s; box-shadow: 0 4px 12px rgba(176,107,88,0.2);" style-hover="background: #8F5344; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(176,107,88,0.28);">המשיכי ←</button>
+        </div>
+      </sc-if>
+
+      <!-- Q2 -->
+      <sc-if value="{{ showQ2 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">⏱️</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">כמה זמן המצב הזה קיים?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ2_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q2border0 }}; background: {{ q2bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q2hoverBg0 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">פחות משנה</div>
+            <div onClick="{{ selectQ2_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q2border1 }}; background: {{ q2bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q2hoverBg1 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">1 עד 5 שנים</div>
+            <div onClick="{{ selectQ2_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q2border2 }}; background: {{ q2bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q2hoverBg2 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">יותר מ-5 שנים</div>
+            <div onClick="{{ selectQ2_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q2border3 }}; background: {{ q2bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.2s;" style-hover="transform: translateX(-4px); background: {{ q2hoverBg3 }}; border-color: #B06B58; box-shadow: 0 8px 20px rgba(176,107,88,0.18);">מאז שאני זוכרת</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;" style-hover="border-color: #B06B58; color: #B06B58; background: #F9F2EE;">חזרה</button>
+            <button onClick="{{ nextFromQ2 }}" style="flex: 1; background: #A85844; color: white; border: none; border-radius: 12px; padding: 18px 24px; font-size: 17px; font-weight: 700; cursor: pointer; opacity: 1; transition: all 0.2s; box-shadow: 0 4px 12px rgba(176,107,88,0.2);" style-hover="background: #8F5344; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(176,107,88,0.28);">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q3 -->
+      <sc-if value="{{ showQ3 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">💄</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">מה את עושה היום כדי להתמודד עם זה?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ3_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q3border0 }}; background: {{ q3bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">עיפרון גבות כל בוקר</div>
+            <div onClick="{{ selectQ3_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q3border1 }}; background: {{ q3bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">פומדה או ג'ל</div>
+            <div onClick="{{ selectQ3_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q3border2 }}; background: {{ q3bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">אבקה או סטנסיל</div>
+            <div onClick="{{ selectQ3_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q3border3 }}; background: {{ q3bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">שילוב של כמה מוצרים</div>
+            <div onClick="{{ selectQ3_4 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q3border4 }}; background: {{ q3bg4 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא עושה כלום, פשוט יוצאת בלי</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ3 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q3btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q4 -->
+      <sc-if value="{{ showQ4 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">🎯</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">האם עשית טיפול גבות בעבר?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ4_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q4border0 }}; background: {{ q4bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא, זו הפעם הראשונה</div>
+            <div onClick="{{ selectQ4_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q4border1 }}; background: {{ q4bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כן, מיקרובליידינג ויצא טוב</div>
+            <div onClick="{{ selectQ4_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q4border2 }}; background: {{ q4bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כן, מיקרובליידינג ולא הייתי מרוצה</div>
+            <div onClick="{{ selectQ4_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q4border3 }}; background: {{ q4bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כן, קעקוע קוסמטי או טיפול אחר</div>
+            <div onClick="{{ selectQ4_4 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q4border4 }}; background: {{ q4bg4 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כן, ניסיתי וחיפשתי תיקון</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ4 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q4btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q5 -->
+      <sc-if value="{{ showQ5 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">🧴</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">מה סוג העור שלך?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ5_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q5border0 }}; background: {{ q5bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">יבש</div>
+            <div onClick="{{ selectQ5_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q5border1 }}; background: {{ q5bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">נורמלי או מעורב</div>
+            <div onClick="{{ selectQ5_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q5border2 }}; background: {{ q5bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">שמן</div>
+            <div onClick="{{ selectQ5_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q5border3 }}; background: {{ q5bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא בטוחה</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ5 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q5btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q6 -->
+      <sc-if value="{{ showQ6 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">⚕️</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">האם יש משהו רפואי שחשוב שאדעי עליו?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ6_no }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q6borderNo }}; background: {{ q6bgNo }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא</div>
+            <div onClick="{{ selectQ6_yes }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q6borderYes }}; background: {{ q6bgYes }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כן</div>
+          </div>
+          <sc-if value="{{ showQ6text }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 14px;">
+              <textarea
+                value="{{ q6text }}"
+                onChange="{{ setQ6text }}"
+                placeholder="ספרי לי בקצרה..."
+                rows="3"
+                style="width: 100%; padding: 14px 18px; border: 1.5px solid #EDD5CC; border-radius: 12px; font-size: 15px; color: #2C1A14; background: white; outline: none; direction: rtl; resize: none; line-height: 1.6; font-family: 'Rubik', sans-serif;"
+                style-focus="border-color: #B06B58; box-shadow: 0 0 0 3px rgba(176,107,88,0.12);"
+              ></textarea>
+            </div>
+          </sc-if>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ6 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q6btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q7 -->
+      <sc-if value="{{ showQ7 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">✨</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">מה התוצאה שאת מדמיינת?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ7_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q7border0 }}; background: {{ q7bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">טבעי מאוד, שיעורות עדינות</div>
+            <div onClick="{{ selectQ7_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q7border1 }}; background: {{ q7bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">מוגדר ומלא, ברור אבל טבעי</div>
+            <div onClick="{{ selectQ7_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q7border2 }}; background: {{ q7bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">דרמטי, גבה מלאה ובולטת</div>
+            <div onClick="{{ selectQ7_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q7border3 }}; background: {{ q7bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא בטוחה, תעזרי לי לבחור</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ7 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q7btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q8 -->
+      <sc-if value="{{ showQ8 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">🕒</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">מה הזמינות שלך לשיחה?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ8_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q8border0 }}; background: {{ q8bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">בוקר (08:00 עד 12:00)</div>
+            <div onClick="{{ selectQ8_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q8border1 }}; background: {{ q8bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">צהריים (12:00 עד 16:00)</div>
+            <div onClick="{{ selectQ8_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q8border2 }}; background: {{ q8bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">אחה"צ עד ערב (16:00 עד 20:00)</div>
+            <div onClick="{{ selectQ8_3 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q8border3 }}; background: {{ q8bg3 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">כל שעה מתאימה לי</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ nextFromQ8 }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q8btnOpacity }};">המשיכי ←</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Q9 -->
+      <sc-if value="{{ showQ9 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: fadeUp 0.35s ease forwards;">
+          <div style="margin-bottom: 12px;">
+            <span style="display: inline-block; font-size: 28px; margin-bottom: 8px;">📱</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 20px; line-height: 1.2;">איך את מעדיפה שאיצור איתך קשר?</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onClick="{{ selectQ9_0 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q9border0 }}; background: {{ q9bg0 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">וואטסאפ</div>
+            <div onClick="{{ selectQ9_1 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q9border1 }}; background: {{ q9bg1 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">שיחת טלפון</div>
+            <div onClick="{{ selectQ9_2 }}" style="padding: 18px 22px; border-radius: 14px; border: 2px solid {{ q9border2 }}; background: {{ q9bg2 }}; cursor: pointer; font-size: 16px; font-weight: 500; color: #2C1A14; transition: all 0.15s;" style-hover="transform: translateX(-2px); box-shadow: 0 4px 12px rgba(176,107,88,0.12);">לא משנה, מה שנוח לך</div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button onClick="{{ goBack }}" style="flex: 1; background: transparent; color: #B8918A; border: 1.5px solid #EDD5CC; border-radius: 12px; padding: 15px 24px; font-size: 15px; font-weight: 600; cursor: pointer;">חזרה</button>
+            <button onClick="{{ submitForm }}" style="flex: 1; background: #B06B58; color: white; border: none; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer; opacity: {{ q9btnOpacity }};">שילחי ואני בדרך ←</button>
+          </div>
+          <p style="font-size: 12px; color: #B8918A; margin-top: 16px; text-align: center;">התשובות שלך נשמרות בצורה מאובטחת ומשמשות אך ורק לאפיון שלך</p>
+        </div>
+      </sc-if>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #2C1A14; padding: 32px 40px; margin-top: 40px;">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <div style="font-size: 16px; font-weight: 800; color: #EDD5CC; margin-bottom: 6px;">אילנדית</div>
+      <div style="font-size: 12px; color: #7A5E58;">© 2025 אילנדית · כל הזכויות שמורות</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = {
+    step: 1,
+    q1: null, q2: null, q3: null, q4: null,
+    q5: null, q6: null, q6text: '', q7: null,
+    q8: null, q9: null,
+    done: false,
+  };
+
+  sel(q, i) {
+    const s = this.state;
+    const border = s[q] === i ? '#B06B58' : '#EDD5CC';
+    const bg = s[q] === i ? '#FDF0EC' : 'white';
+    return { border, bg };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const step = s.step;
+    const pct = Math.round(((step - 1) / 9) * 100);
+
+    const sel = (q, i) => {
+      const active = s[q] === i;
+      return {
+        border: active ? '#B06B58' : '#EDD5CC',
+        bg: active ? '#FDF0EC' : 'white',
+        hoverBg: active ? '#FDF0EC' : '#F9F2EE',
+      };
+    };
+
+    return {
+      currentQ: Math.min(step, 9),
+      progressPct: pct,
+      progressWidth: pct + '%',
+
+      showDone: s.done,
+      showQ1: !s.done && step === 1,
+      showQ2: !s.done && step === 2,
+      showQ3: !s.done && step === 3,
+      showQ4: !s.done && step === 4,
+      showQ5: !s.done && step === 5,
+      showQ6: !s.done && step === 6,
+      showQ7: !s.done && step === 7,
+      showQ8: !s.done && step === 8,
+      showQ9: !s.done && step === 9,
+
+      // Q1
+      q1border0: sel('q1',0).border, q1bg0: sel('q1',0).bg, q1hoverBg0: sel('q1',0).hoverBg,
+      q1border1: sel('q1',1).border, q1bg1: sel('q1',1).bg, q1hoverBg1: sel('q1',1).hoverBg,
+      q1border2: sel('q1',2).border, q1bg2: sel('q1',2).bg, q1hoverBg2: sel('q1',2).hoverBg,
+      q1border3: sel('q1',3).border, q1bg3: sel('q1',3).bg, q1hoverBg3: sel('q1',3).hoverBg,
+      q1border4: sel('q1',4).border, q1bg4: sel('q1',4).bg, q1hoverBg4: sel('q1',4).hoverBg,
+      selectQ1_0: () => this.setState({ q1: 0 }),
+      selectQ1_1: () => this.setState({ q1: 1 }),
+      selectQ1_2: () => this.setState({ q1: 2 }),
+      selectQ1_3: () => this.setState({ q1: 3 }),
+      selectQ1_4: () => this.setState({ q1: 4 }),
+      nextFromQ1: () => { if (s.q1 !== null) this.setState({ step: 2 }); },
+      q1btnOpacity: s.q1 !== null ? '1' : '0.4',
+
+      // Q2
+      q2border0: sel('q2',0).border, q2bg0: sel('q2',0).bg, q2hoverBg0: sel('q2',0).hoverBg,
+      q2border1: sel('q2',1).border, q2bg1: sel('q2',1).bg, q2hoverBg1: sel('q2',1).hoverBg,
+      q2border2: sel('q2',2).border, q2bg2: sel('q2',2).bg, q2hoverBg2: sel('q2',2).hoverBg,
+      q2border3: sel('q2',3).border, q2bg3: sel('q2',3).bg, q2hoverBg3: sel('q2',3).hoverBg,
+      selectQ2_0: () => this.setState({ q2: 0 }),
+      selectQ2_1: () => this.setState({ q2: 1 }),
+      selectQ2_2: () => this.setState({ q2: 2 }),
+      selectQ2_3: () => this.setState({ q2: 3 }),
+      nextFromQ2: () => { if (s.q2 !== null) this.setState({ step: 3 }); },
+      q2btnOpacity: s.q2 !== null ? '1' : '0.4',
+
+      // Q3
+      q3border0: sel('q3',0).border, q3bg0: sel('q3',0).bg,
+      q3border1: sel('q3',1).border, q3bg1: sel('q3',1).bg,
+      q3border2: sel('q3',2).border, q3bg2: sel('q3',2).bg,
+      q3border3: sel('q3',3).border, q3bg3: sel('q3',3).bg,
+      q3border4: sel('q3',4).border, q3bg4: sel('q3',4).bg,
+      selectQ3_0: () => this.setState({ q3: 0 }),
+      selectQ3_1: () => this.setState({ q3: 1 }),
+      selectQ3_2: () => this.setState({ q3: 2 }),
+      selectQ3_3: () => this.setState({ q3: 3 }),
+      selectQ3_4: () => this.setState({ q3: 4 }),
+      nextFromQ3: () => { if (s.q3 !== null) this.setState({ step: 4 }); },
+      q3btnOpacity: s.q3 !== null ? '1' : '0.4',
+
+      // Q4
+      q4border0: sel('q4',0).border, q4bg0: sel('q4',0).bg,
+      q4border1: sel('q4',1).border, q4bg1: sel('q4',1).bg,
+      q4border2: sel('q4',2).border, q4bg2: sel('q4',2).bg,
+      q4border3: sel('q4',3).border, q4bg3: sel('q4',3).bg,
+      q4border4: sel('q4',4).border, q4bg4: sel('q4',4).bg,
+      selectQ4_0: () => this.setState({ q4: 0 }),
+      selectQ4_1: () => this.setState({ q4: 1 }),
+      selectQ4_2: () => this.setState({ q4: 2 }),
+      selectQ4_3: () => this.setState({ q4: 3 }),
+      selectQ4_4: () => this.setState({ q4: 4 }),
+      nextFromQ4: () => { if (s.q4 !== null) this.setState({ step: 5 }); },
+      q4btnOpacity: s.q4 !== null ? '1' : '0.4',
+
+      // Q5
+      q5border0: sel('q5',0).border, q5bg0: sel('q5',0).bg,
+      q5border1: sel('q5',1).border, q5bg1: sel('q5',1).bg,
+      q5border2: sel('q5',2).border, q5bg2: sel('q5',2).bg,
+      q5border3: sel('q5',3).border, q5bg3: sel('q5',3).bg,
+      selectQ5_0: () => this.setState({ q5: 0 }),
+      selectQ5_1: () => this.setState({ q5: 1 }),
+      selectQ5_2: () => this.setState({ q5: 2 }),
+      selectQ5_3: () => this.setState({ q5: 3 }),
+      nextFromQ5: () => { if (s.q5 !== null) this.setState({ step: 6 }); },
+      q5btnOpacity: s.q5 !== null ? '1' : '0.4',
+
+      // Q6
+      q6borderNo: s.q6 === 'no' ? '#B06B58' : '#EDD5CC',
+      q6bgNo: s.q6 === 'no' ? '#FDF0EC' : 'white',
+      q6borderYes: s.q6 === 'yes' ? '#B06B58' : '#EDD5CC',
+      q6bgYes: s.q6 === 'yes' ? '#FDF0EC' : 'white',
+      showQ6text: s.q6 === 'yes',
+      q6text: s.q6text,
+      setQ6text: (e) => this.setState({ q6text: e.target.value }),
+      selectQ6_no: () => this.setState({ q6: 'no' }),
+      selectQ6_yes: () => this.setState({ q6: 'yes' }),
+      nextFromQ6: () => { if (s.q6 !== null) this.setState({ step: 7 }); },
+      q6btnOpacity: s.q6 !== null ? '1' : '0.4',
+
+      // Q7
+      q7border0: sel('q7',0).border, q7bg0: sel('q7',0).bg,
+      q7border1: sel('q7',1).border, q7bg1: sel('q7',1).bg,
+      q7border2: sel('q7',2).border, q7bg2: sel('q7',2).bg,
+      q7border3: sel('q7',3).border, q7bg3: sel('q7',3).bg,
+      selectQ7_0: () => this.setState({ q7: 0 }),
+      selectQ7_1: () => this.setState({ q7: 1 }),
+      selectQ7_2: () => this.setState({ q7: 2 }),
+      selectQ7_3: () => this.setState({ q7: 3 }),
+      nextFromQ7: () => { if (s.q7 !== null) this.setState({ step: 8 }); },
+      q7btnOpacity: s.q7 !== null ? '1' : '0.4',
+
+      // Q8
+      q8border0: sel('q8',0).border, q8bg0: sel('q8',0).bg,
+      q8border1: sel('q8',1).border, q8bg1: sel('q8',1).bg,
+      q8border2: sel('q8',2).border, q8bg2: sel('q8',2).bg,
+      q8border3: sel('q8',3).border, q8bg3: sel('q8',3).bg,
+      selectQ8_0: () => this.setState({ q8: 0 }),
+      selectQ8_1: () => this.setState({ q8: 1 }),
+      selectQ8_2: () => this.setState({ q8: 2 }),
+      selectQ8_3: () => this.setState({ q8: 3 }),
+      nextFromQ8: () => { if (s.q8 !== null) this.setState({ step: 9 }); },
+      q8btnOpacity: s.q8 !== null ? '1' : '0.4',
+
+      // Q9
+      q9border0: sel('q9',0).border, q9bg0: sel('q9',0).bg,
+      q9border1: sel('q9',1).border, q9bg1: sel('q9',1).bg,
+      q9border2: sel('q9',2).border, q9bg2: sel('q9',2).bg,
+      selectQ9_0: () => this.setState({ q9: 0 }),
+      selectQ9_1: () => this.setState({ q9: 1 }),
+      selectQ9_2: () => this.setState({ q9: 2 }),
+      submitForm: () => {
+        if (s.q9 !== null) {
+          this.setState({ done: true, step: 10 });
+          setTimeout(() => { window.location.href = 'דף תודה - אחרי שאלון.dc.html'; }, 600);
+        }
+      },
+      q9btnOpacity: s.q9 !== null ? '1' : '0.4',
+
+      goBack: () => { if (s.step > 1) this.setState({ step: s.step - 1 }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

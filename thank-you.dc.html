@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Rubik', sans-serif; background: #FAF6F1; color: #2C1A14; }
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes staggerFadeUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height: 100vh; font-family: 'Rubik', sans-serif; color: #2C1A14; background: #FAF6F1; display: flex; flex-direction: column;">
+
+  <!-- NAV -->
+  <nav style="background: rgba(250,246,241,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #EDD5CC; padding: 0 40px; flex-shrink: 0;">
+    <div style="max-width: 1000px; margin: 0 auto; height: 64px; display: flex; align-items: center;">
+      <div>
+        <div style="font-size: 20px; font-weight: 800; color: #2C1A14; letter-spacing: -0.5px;">אילנדית</div>
+        <div style="font-size: 9px; font-weight: 500; color: #B8918A; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 1px;">מיקרובליידינג · ראשון לציון</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 40px;">
+    <div style="max-width: 700px; width: 100%;">
+
+      <!-- Confirmation section -->
+      <div style="text-align: center; margin-bottom: 56px; animation: staggerFadeUp 0.6s ease-out 0.1s both;">
+        <div style="width: 80px; height: 80px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; animation: checkPop 0.5s ease forwards;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h1 style="font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.2;">קיבלתי את הפרטים שלך!</h1>
+        <p style="font-size: 18px; color: #7A5E58; line-height: 1.75; animation: staggerFadeUp 0.6s ease-out 0.2s both;">ראיתי את הפנייה שלך. אני קרובה מאוד ואשתדל ליצור איתך קשר בקרוב.</p>
+      </div>
+
+      <!-- Video placeholder section -->
+      <div style="margin-bottom: 56px; animation: staggerFadeUp 0.6s ease-out 0.3s both;">
+        <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 18px; text-align: center;">בואי נכיר אחת את השנייה</h2>
+        <div style="background: linear-gradient(135deg, #E8C5B8 0%, #F0DDD6 100%); border-radius: 20px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(44,26,20,0.12); position: relative; overflow: hidden;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#B8918A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6;">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+          <div style="position: absolute; bottom: 0; right: 0; left: 0; background: linear-gradient(to top, rgba(44,26,20,0.1), transparent); padding: 16px; text-align: center;">
+            <div style="font-size: 13px; color: #B8918A; font-weight: 500;">סרטון מצגת (1-2 דקות)</div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #B8918A; text-align: center; margin-top: 10px; font-style: italic;">שדה לתמונה או סרטון</p>
+      </div>
+
+      <!-- About method section -->
+      <div style="background: white; border-radius: 16px; padding: 36px 28px; margin-bottom: 40px; border: 1px solid #EDD5CC; animation: staggerFadeUp 0.6s ease-out 0.4s both;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #2C1A14;">השיטה שלי</h3>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p style="font-size: 16px; color: #7A5E58; line-height: 1.7; text-wrap: pretty;">אני מתמחה בשיטה הטבעית ביצירת גבות במראה טבעי ובהתאמה אישית מלאה. אני לא עובדת לפי שבלונות, כי לכל אישה יש מבנה פנים, סוג עור וצורת גבה ייחודיים לה.</p>
+          <div style="background: #F5EAE5; border-right: 3px solid #B06B58; padding: 16px 18px; border-radius: 8px;">
+            <p style="font-size: 15px; color: #2C1A14; line-height: 1.75; font-weight: 500;">אין גבה אחת שמתאימה לכולן. כל טיפול מתחיל באבחון והתאמה אישית, כדי להגיע לתוצאה טבעית, מדויקת ונכונה לך.</p>
+          </div>
+          <p style="font-size: 16px; color: #7A5E58; line-height: 1.7; text-wrap: pretty;">המטרה שלי היא להדגיש את היופי הטבעי וליצור תוצאה טבעית ומחמיאה.</p>
+          <!-- Before/After placeholder -->
+          <div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="background: linear-gradient(135deg, #D8D0CA, #E8E0DA); border-radius: 12px; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;">
+              <div style="text-align: center;">
+                <div style="font-size: 24px; margin-bottom: 6px;">📷</div>
+                <div style="font-size: 12px; color: #9C8380; font-weight: 500;">לפני</div>
+              </div>
+            </div>
+            <div style="background: linear-gradient(135deg, #EDD5CC, #F5EAE5); border-radius: 12px; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;">
+              <div style="text-align: center;">
+                <div style="font-size: 24px; margin-bottom: 6px;">📷</div>
+                <div style="font-size: 12px; color: #B06B58; font-weight: 500;">אחרי</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: #B8918A; text-align: center; margin-top: 8px; font-style: italic;">שבלונה לתמונות לפני ואחרי</p>
+        </div>
+      </div>
+
+      <!-- About me section -->
+      <div style="background: #F5EAE5; border-radius: 16px; padding: 36px 28px; margin-bottom: 48px; animation: staggerFadeUp 0.6s ease-out 0.5s both;">
+        <div style="display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap;">
+          <!-- Profile image -->
+          <div style="flex: 0 0 140px;">
+            <div style="width: 140px; height: 140px; border-radius: 16px; background: linear-gradient(135deg, #E8C5B8 0%, #F0DDD6 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(44,26,20,0.08);">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#B8918A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+          </div>
+          <!-- Text -->
+          <div style="flex: 1; min-width: 240px;">
+            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #2C1A14;">קצת עלי</h3>
+            <p style="font-size: 16px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">אני אילנדית, מיקרובליידר מתמחה בראשון לציון. מתמחיתי בעבודה קטנה, דקה ומדויקת שדורשת הבנה עמוקה של כל לקוחה. בכל טיפול, אני שומה את הציפייה שלך וניסיוני כדי ליצור משהו שמרגיש 100% כמוך.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align: center; margin-bottom: 56px; animation: staggerFadeUp 0.6s ease-out 0.6s both;">
+        <p style="font-size: 18px; color: #7A5E58; line-height: 1.75; margin-bottom: 24px; text-wrap: pretty;">הדרך הבאה? שיחה קצרה ללא לחץ כדי לוודא שזה מתאים לך ולתאם את האפיון.</p>
+        <div style="display: inline-block; background: #A85844; color: white; padding: 16px 40px; border-radius: 12px; font-size: 17px; font-weight: 700; box-shadow: 0 4px 12px rgba(176,107,88,0.2);">בואי נדבר על הטיפול שמתאים לך</div>
+      </div>
+
+      <!-- Social channels -->
+      <div style="animation: staggerFadeUp 0.6s ease-out 0.7s both;">
+        <p style="font-size: 14px; color: #B8918A; text-align: center; margin-bottom: 18px; font-weight: 500;">תוכלי גם לעקוב אחריי</p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          
+          <!-- Instagram -->
+          <a href="https://instagram.com/ilandit" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; box-shadow: 0 2px 8px rgba(44,26,20,0.08);" style-hover="transform: translateY(-2px); box-shadow: 0 4px 16px rgba(176,107,88,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://facebook.com" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #1877F2; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; box-shadow: 0 2px 8px rgba(44,26,20,0.08);" style-hover="transform: translateY(-2px); box-shadow: 0 4px 16px rgba(24,119,242,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/972500000000?text=היי+אילנדית" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #25D366; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; box-shadow: 0 2px 8px rgba(44,26,20,0.08);" style-hover="transform: translateY(-2px); box-shadow: 0 4px 16px rgba(37,211,102,0.12);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
+              <path d="M11.893 2C6.45 2 2.003 6.447 2.003 11.89c0 1.77.457 3.506 1.326 5.039L2 22l5.233-1.307a9.893 9.893 0 0 0 4.66 1.177h.004C17.34 21.87 22 17.422 22 11.98 22 6.447 17.336 2 11.893 2zm0 18.13c-1.517 0-3.003-.41-4.298-1.183l-.308-.183-3.105.776.816-2.98-.2-.317a8.185 8.185 0 0 1-1.255-4.353c0-4.524 3.682-8.206 8.207-8.206 4.525 0 8.207 3.682 8.207 8.206 0 4.524-3.682 8.206-8.207 8.206h-.058z"></path>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background: #2C1A14; padding: 32px 40px; flex-shrink: 0; margin-top: 40px;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+      <div style="font-size: 16px; font-weight: 800; color: #EDD5CC; margin-bottom: 6px;">אילנדית</div>
+      <div style="font-size: 12px; color: #7A5E58;">© 2025 אילנדית · כל הזכויות שמורות</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

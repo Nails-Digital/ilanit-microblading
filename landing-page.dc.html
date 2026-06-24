@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Rubik', sans-serif; background: #FAF6F1; color: #2C1A14; }
+input, textarea, select, button { font-family: 'Rubik', sans-serif; }
+</style>
+</helmet>
+
+<div dir="rtl" style="min-height: 100vh; font-family: 'Rubik', sans-serif; color: #2C1A14; background: #FAF6F1;">
+
+  <!-- NAV -->
+  <nav style="position: sticky; top: 0; z-index: 100; background: rgba(250,246,241,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #EDD5CC; padding: 0 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; height: 68px; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div style="font-size: 22px; font-weight: 800; color: #2C1A14; letter-spacing: -0.5px; line-height: 1.1;">אילנית</div>
+        <div style="font-size: 10px; font-weight: 500; color: #B8918A; letter-spacing: 2.5px; text-transform: uppercase;">מיקרובליידינג · ראשון לציון</div>
+      </div>
+      <a href="#form" style="background: #B06B58; color: #fff; padding: 11px 26px; border-radius: 50px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;">השאירי פרטים לאפיון חינם ←</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="background: #FAF6F1; padding: 80px 40px 90px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; gap: 64px; align-items: center; flex-wrap: wrap;">
+
+      <!-- Text (first = rightmost in RTL) -->
+      <div style="flex: 1; min-width: 300px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #EDD5CC; color: #8F5344; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; padding: 6px 16px; border-radius: 50px; margin-bottom: 28px;">
+          <span style="width: 6px; height: 6px; background: #B06B58; border-radius: 50%; display: inline-block;"></span>
+          הגבות שלי נעלמו, ועכשיו אני מציירת אותן כל בוקר
+        </div>
+        <h1 style="font-size: 54px; font-weight: 800; line-height: 1.15; color: #2C1A14; margin-bottom: 22px; letter-spacing: -1px; text-wrap: pretty;">
+          תתעוררי בוקר<br data-om-id="4265cd27:23">
+          עם גבות מושלמות<br data-om-id="4265cd27:24">
+          <span data-om-id="4265cd27:25" style="color: rgb(176, 107, 88);">בלי עיפרון, בלי מאמץ</span>
+        </h1>
+        <p style="font-size: 19px; color: #7A5E58; line-height: 1.7; margin-bottom: 36px; max-width: 460px; text-wrap: pretty;">מיקרובליידינג שנראה בדיוק כמוך. כמו שנולדת עם גבות כאלה.</p>
+        <a href="#form" style="display: inline-block; background: #B06B58; color: #fff; padding: 18px 44px; border-radius: 50px; font-size: 18px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 24px rgba(176,107,88,0.32);">השאירי פרטים לאפיון חינם ←</a>
+        <div style="margin-top: 18px; display: flex; gap: 22px; flex-wrap: wrap;">
+          <span style="font-size: 13px; color: #B8918A; display: flex; align-items: center; gap: 5px;">
+            <span style="color: #C4956A; font-size: 11px;">✓</span> ללא התחייבות
+          </span>
+          <span style="font-size: 13px; color: #B8918A; display: flex; align-items: center; gap: 5px;">
+            <span style="color: #C4956A; font-size: 11px;">✓</span> אפיון תוך 24 שעות
+          </span>
+          <span style="font-size: 13px; color: #B8918A; display: flex; align-items: center; gap: 5px;">
+            <span style="color: #C4956A; font-size: 11px;">✓</span> 5 דקות בלבד
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero image placeholder -->
+      <div style="flex: 1; min-width: 280px; max-width: 440px;">
+        <div style="background: linear-gradient(150deg, #EDD5CC 0%, #F5EAE5 55%, #E8C5B8 100%); border-radius: 24px; aspect-ratio: 4/5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; position: relative; overflow: hidden;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.35;">
+            <div style="position: absolute; top: -40px; right: -40px; width: 220px; height: 220px; border-radius: 50%; background: #C4956A; opacity: 0.15;"></div>
+            <div style="position: absolute; bottom: -60px; left: -30px; width: 280px; height: 280px; border-radius: 50%; background: #B06B58; opacity: 0.12;"></div>
+          </div>
+          <svg width="52" height="36" viewBox="0 0 52 36" fill="none" style="position: relative; z-index: 1;">
+            <path d="M6 18 C10 10 18 6 26 6 C34 6 42 10 46 18 C42 26 34 30 26 30 C18 30 10 26 6 18Z" stroke="#B8918A" stroke-width="1.5" fill="none"></path>
+            <circle cx="26" cy="18" r="6" stroke="#B8918A" stroke-width="1.5" fill="none"></circle>
+            <circle cx="26" cy="18" r="2.5" fill="#B8918A"></circle>
+            <path d="M8 8 C13 4 19 3 26 4" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M26 4 C33 3 39 4 44 8" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <div style="text-align: center; position: relative; z-index: 1;">
+            <div style="font-size: 14px; font-weight: 600; color: #B8918A; margin-bottom: 4px;">תמונת לפני / אחרי</div>
+            <div style="font-size: 12px; color: #C4A89E;">תועלה בהמשך</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <section style="background: #2C1A14; padding: 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: space-around; flex-wrap: wrap;">
+      <div style="text-align: center; padding: 8px 24px;">
+        <div style="font-size: 44px; font-weight: 800; color: #EDD5CC; letter-spacing: -1px; line-height: 1;">350+</div>
+        <div style="font-size: 13px; color: #7A5E58; margin-top: 6px; letter-spacing: 0.3px;">נשים שטיפלתי בהן</div>
+      </div>
+      <div style="width: 1px; height: 44px; background: #3D2920; flex-shrink: 0;"></div>
+      <div style="text-align: center; padding: 8px 24px;">
+        <div style="font-size: 44px; font-weight: 800; color: #EDD5CC; letter-spacing: -1px; line-height: 1;">4.9 <span style="color: #C4956A; font-size: 32px;">★</span></div>
+        <div style="font-size: 13px; color: #7A5E58; margin-top: 6px;">ממוצע ביקורות</div>
+      </div>
+      <div style="width: 1px; height: 44px; background: #3D2920; flex-shrink: 0;"></div>
+      <div style="text-align: center; padding: 8px 24px;">
+        <div style="font-size: 44px; font-weight: 800; color: #EDD5CC; letter-spacing: -1px; line-height: 1;">4–5</div>
+        <div style="font-size: 13px; color: #7A5E58; margin-top: 6px;">שנים בממוצע שהתוצאה מחזיקה</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN SECTION -->
+  <section style="background: #FFFFFF; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="max-width: 640px; margin: 0 auto 56px; text-align: center;">
+        <h2 style="font-size: 40px; font-weight: 700; line-height: 1.25; margin-bottom: 20px; letter-spacing: -0.5px;">את מכירה את ההרגשה הזאת?</h2>
+        <p style="font-size: 18px; color: #7A5E58; line-height: 1.8; text-wrap: pretty;">
+          קמה בבוקר, מסתכלת במראה והגבות פשוט לא שם.<br>
+          מציירת, לא מרוצה, מוחקת.. מתחילה מחדש.<br>
+          יוצאת מהבית עם פנים שלא מרגישות כמו שלך</p>
+        <p style="font-size: 22px; color: #B06B58; font-weight: 500; margin-top: 16px">ואם שכחת את העיפרון? הכל מתפרק</p>
+      </div>
+
+      <!-- 3 pain cards -->
+      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 240px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; border: 1px solid #EDD5CC;">
+          <div style="width: 48px; height: 48px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">זמן יקר, כל יום</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.7;">15–20 דקות רק על גבות, כל בוקר, כל שנה. זמן שאפשר לחסוך כל יום.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 240px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; border: 1px solid #EDD5CC;">
+          <div style="width: 48px; height: 48px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">לא נראה אמיתי</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.7;">שום עיפרון לא מחקה שיעד אמיתי. תמיד ניכר שצוייר, ולא שנולד.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 240px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; border: 1px solid #EDD5CC;">
+          <div style="width: 48px; height: 48px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">ביטחון שנעלם</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.7;">בלי גבות, לא מרגישה שלמה. לא נוחה עם עצמך. מרגישה שמשהו חסר.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section style="background: #F5EAE5; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; gap: 64px; align-items: center; flex-wrap: wrap;">
+
+      <!-- Image placeholder (first = rightmost in RTL) -->
+      <div style="flex: 1; min-width: 260px; max-width: 400px;">
+        <div style="background: linear-gradient(160deg, #E8C5B8 0%, #F0DDD6 60%, #EDD5CC 100%); border-radius: 20px; aspect-ratio: 3/4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;">
+          <svg width="44" height="20" viewBox="0 0 52 24" fill="none">
+            <path d="M6 18 C12 8 18 6 26 6 C34 6 40 8 46 18" stroke="#B8918A" stroke-width="3" stroke-linecap="round" fill="none"></path>
+          </svg>
+          <div style="text-align: center; padding: 0 20px;">
+            <div style="font-size: 13px; font-weight: 600; color: #B8918A; margin-bottom: 3px;">close-up גבות אחרי טיפול</div>
+            <div style="font-size: 11px; color: #C4A89E;">תועלה בהמשך</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div style="flex: 1; min-width: 300px;">
+        <div style="display: inline-block; background: #EDD5CC; color: #8F5344; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 5px 14px; border-radius: 50px; margin-bottom: 24px; text-transform: uppercase;">הפתרון</div>
+        <h2 style="font-size: 38px; font-weight: 700; line-height: 1.25; margin-bottom: 24px; letter-spacing: -0.5px;">
+          מיקרובליידינג.<br>
+          לא קעקוע. לא דבר שמתיישב.<br>
+          <span style="color: #B06B58;">גבות שנראות כמו שלך.</span>
+        </h2>
+        <p style="font-size: 18px; color: #7A5E58; line-height: 1.8; margin-bottom: 18px; text-wrap: pretty;">אני מציירת שיעורות קטנות, אחת אחרי השנייה, בדיוק כמו שיער אמיתי. התוצאה? גבות שנראות כמו שנולדת ככה.</p>
+        <p style="font-size: 18px; color: #7A5E58; line-height: 1.8; margin-bottom: 18px; text-wrap: pretty;">כי לא יוצא לי גבה אחת שמתאימה לכולן. לך יש פנים שלך, עור שלך, צורה שלך. אני עובדת עם מה שיש, ויוצרת משהו שמחמיא בדיוק לך.</p>
+        <div style="margin-top: 32px; padding: 20px 24px; background: white; border-radius: 12px; border-right: 3px solid #B06B58;">
+          <p style="font-size: 16px; color: #2C1A14; line-height: 1.65; font-style: italic;">זה לא כמו עיפרון שמתיישב. זה בנוי לך.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section style="background: #FFFFFF; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 38px; font-weight: 700; margin-bottom: 60px; letter-spacing: -0.5px;">למה כדאי?</h2>
+      <div style="display: flex; gap: 0; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 240px; text-align: center; padding: 40px 36px; border-left: 1px solid #EDD5CC;">
+          <div style="font-size: 28px; color: #C4956A; font-weight: 700; margin-bottom: 18px; letter-spacing: 4px;">✦</div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 12px;">טבעי לחלוטין</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">כל שיעורה מצוירת בנפרד. לא ניכר, גם מקרוב.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 240px; text-align: center; padding: 40px 36px; border-left: 1px solid #EDD5CC;">
+          <div style="font-size: 28px; color: #C4956A; font-weight: 700; margin-bottom: 18px; letter-spacing: 4px;">✦</div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 12px;">4–5 שנות שקט נפשי</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">טיפול אחד. ריטאץ' קטן אחרי שנה. וזהו. אין יותר שגרת הבוקר המתישה</p>
+        </div>
+
+        <div style="flex: 1; min-width: 240px; text-align: center; padding: 40px 36px;">
+          <div style="font-size: 28px; color: #C4956A; font-weight: 700; margin-bottom: 18px; letter-spacing: 4px;">✦</div>
+          <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 12px;">עמיד לכל דבר</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">בריכה, ים, ספורט, בכי. הגבות לא עוברות לשום מקום. אף פעם</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE/AFTER GALLERY -->
+  <section style="background: #FAF6F1; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <h2 style="font-size: 38px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px;">תוצאות אמיתיות. נשים אמיתיות.</h2>
+        <p style="font-size: 16px; color: #7A5E58;">לא פילטרים. לא עריכה. כל תמונה, לקוחה שטיפלתי בה.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; max-width: 860px; margin: 0 auto;">
+
+        <!-- B/A Card 1 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(44,26,20,0.07);">
+          <div style="display: flex; min-height: 210px;">
+            <div style="flex: 1; background: linear-gradient(150deg, #D8D0CA, #E8E0DA); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #9C8380; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">לפני</span>
+            </div>
+            <div style="width: 1px; background: #EDD5CC; flex-shrink: 0;"></div>
+            <div style="flex: 1; background: linear-gradient(150deg, #EDD5CC, #F5EAE5); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #B06B58; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">אחרי</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- B/A Card 2 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(44,26,20,0.07);">
+          <div style="display: flex; min-height: 210px;">
+            <div style="flex: 1; background: linear-gradient(150deg, #D5CBCA, #E5DDD9); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #9C8380; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">לפני</span>
+            </div>
+            <div style="width: 1px; background: #EDD5CC; flex-shrink: 0;"></div>
+            <div style="flex: 1; background: linear-gradient(150deg, #E8C5B8, #F2E0D8); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #B06B58; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">אחרי</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- B/A Card 3 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(44,26,20,0.07);">
+          <div style="display: flex; min-height: 210px;">
+            <div style="flex: 1; background: linear-gradient(150deg, #DAD1CD, #EAE2DE); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #9C8380; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">לפני</span>
+            </div>
+            <div style="width: 1px; background: #EDD5CC; flex-shrink: 0;"></div>
+            <div style="flex: 1; background: linear-gradient(150deg, #EAC8BB, #F3DDD5); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #B06B58; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">אחרי</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- B/A Card 4 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(44,26,20,0.07);">
+          <div style="display: flex; min-height: 210px;">
+            <div style="flex: 1; background: linear-gradient(150deg, #D6CECC, #E7DFDC); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #9C8380; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">לפני</span>
+            </div>
+            <div style="width: 1px; background: #EDD5CC; flex-shrink: 0;"></div>
+            <div style="flex: 1; background: linear-gradient(150deg, #ECCCBF, #F5E0D8); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #B06B58; background: rgba(255,255,255,0.7); padding: 3px 10px; border-radius: 20px;">אחרי</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="#form" style="display: inline-block; border: 2px solid #B06B58; color: #B06B58; padding: 14px 36px; border-radius: 50px; font-size: 16px; font-weight: 600; text-decoration: none;">רוצה תוצאה כזו? קבעי אפיון חינם ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="background: #2C1A14; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 38px; font-weight: 700; color: #FAF6F1; margin-bottom: 64px; letter-spacing: -0.5px;">איך זה עובד?</h2>
+      <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; justify-content: center;">
+
+        <div style="flex: 1; min-width: 220px; max-width: 300px; text-align: center;">
+          <div style="width: 64px; height: 64px; background: #B06B58; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: white; margin: 0 auto 22px;">1</div>
+          <h3 style="font-size: 19px; font-weight: 700; color: #EDD5CC; margin-bottom: 12px;">אפיון אישי (חינם)</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">שיחה קצרה שבה אני מבינה מה את מחפשת ומה מתאים לך. בלי לחץ, בלי עלות.</p>
+        </div>
+
+        <div style="display: flex; align-items: center; padding-top: 22px; color: #3D2920; font-size: 30px; font-weight: 300; flex-shrink: 0;">←</div>
+
+        <div style="flex: 1; min-width: 220px; max-width: 300px; text-align: center;">
+          <div style="width: 64px; height: 64px; background: #B06B58; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: white; margin: 0 auto 22px;">2</div>
+          <h3 style="font-size: 19px; font-weight: 700; color: #EDD5CC; margin-bottom: 12px;">עיצוב + טיפול</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">מציירת את הצורה עליך לפני שמתחילים. רק אחרי שאת מאשרת, מתחיל הטיפול.</p>
+        </div>
+
+        <div style="display: flex; align-items: center; padding-top: 22px; color: #3D2920; font-size: 30px; font-weight: 300; flex-shrink: 0;">←</div>
+
+        <div style="flex: 1; min-width: 220px; max-width: 300px; text-align: center;">
+          <div style="width: 64px; height: 64px; background: #B06B58; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: white; margin: 0 auto 22px;">3</div>
+          <h3 style="font-size: 19px; font-weight: 700; color: #EDD5CC; margin-bottom: 12px;">תוצאה שמשביעת רצון</h3>
+          <p style="font-size: 15px; color: #7A5E58; line-height: 1.75; text-wrap: pretty;">יוצאת עם גבות שנראות כמו שלך. הגרסה הכי טובה. בלי כאב, בלי השבתה</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background: #FFFFFF; padding: 90px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 38px; font-weight: 700; margin-bottom: 56px; letter-spacing: -0.5px;">מה נשים אומרות אחרי הטיפול?</h2>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 260px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="color: #C4956A; font-size: 18px; letter-spacing: 2px; line-height: 1;">★★★★★</div>
+          <p style="font-size: 16px; color: #2C1A14; line-height: 1.8; font-style: italic; flex: 1; text-wrap: pretty;">"פחדתי שזה יראה מלאכותי. היום אנשים שואלים אותי אם נולדתי עם גבות כאלה. לא האמנתי שאפשר."</p>
+          <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px; border-top: 1px solid #EDD5CC;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #EDD5CC, #F5EAE5); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: #2C1A14;">מיכל</div>
+              <div style="font-size: 12px; color: #B8918A;">38 · רמת גן</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex: 1; min-width: 260px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="color: #C4956A; font-size: 18px; letter-spacing: 2px; line-height: 1;">★★★★★</div>
+          <p style="font-size: 16px; color: #2C1A14; line-height: 1.8; font-style: italic; flex: 1; text-wrap: pretty;">"גבות שלי נשרו כמעט לגמרי אחרי הריון. שנתיים ציירתי אותן כל יום. עכשיו מרגישה שלמה עם עצמי בלי שום דבר."</p>
+          <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px; border-top: 1px solid #EDD5CC;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #EDD5CC, #F5EAE5); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: #2C1A14;">שירה</div>
+              <div style="font-size: 12px; color: #B8918A;">44 · פתח תקווה</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex: 1; min-width: 260px; background: #FAF6F1; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="color: #C4956A; font-size: 18px; letter-spacing: 2px; line-height: 1;">★★★★★</div>
+          <p style="font-size: 16px; color: #2C1A14; line-height: 1.8; font-style: italic; flex: 1; text-wrap: pretty;">"חיפשתי מישהי שתבין שאני רוצה משהו עדין. אילנדית הבינה בדיוק. התוצאה נראית כמו שלי, רק מושלמת."</p>
+          <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px; border-top: 1px solid #EDD5CC;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #EDD5CC, #F5EAE5); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: #2C1A14;">נעמה</div>
+              <div style="font-size: 12px; color: #B8918A;">31 · ראשון לציון</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background: #FAF6F1; padding: 90px 40px;">
+    <div style="max-width: 700px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 38px; font-weight: 700; margin-bottom: 56px; letter-spacing: -0.5px;">שאלות שכולן שואלות לפני</h2>
+
+      <div style="border-top: 1px solid #EDD5CC;">
+
+        <div style="border-bottom: 1px solid #EDD5CC; padding: 22px 0;">
+          <div onClick="{{ toggleFaq0 }}" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 16px; user-select: none;">
+            <span style="font-size: 17px; font-weight: 600; color: #2C1A14;">כואב?</span>
+            <span style="font-size: 24px; color: #B06B58; flex-shrink: 0; width: 28px; text-align: center; font-weight: 300; line-height: 1;">{{ faq0Arrow }}</span>
+          </div>
+          <sc-if value="{{ faq0Open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding-top: 14px; font-size: 16px; color: #7A5E58; line-height: 1.75;">יש קרם הרדמה מקומי. רוב הנשים מדרגות את אי-הנוחות בין 2–3 מתוך 10. רוב הזמן זה סביר מאוד.</div>
+          </sc-if>
+        </div>
+
+        <div style="border-bottom: 1px solid #EDD5CC; padding: 22px 0;">
+          <div onClick="{{ toggleFaq1 }}" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 16px; user-select: none;">
+            <span style="font-size: 17px; font-weight: 600; color: #2C1A14;">כמה זמן זה אורך?</span>
+            <span style="font-size: 24px; color: #B06B58; flex-shrink: 0; width: 28px; text-align: center; font-weight: 300; line-height: 1;">{{ faq1Arrow }}</span>
+          </div>
+          <sc-if value="{{ faq1Open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding-top: 14px; font-size: 16px; color: #7A5E58; line-height: 1.75;">הטיפול עצמו שעה וחצי עד שעתיים. תוצאה מלאה נראית לאחר שבועיים, כשהצבע מתייצב לגמרי.</div>
+          </sc-if>
+        </div>
+
+        <div style="border-bottom: 1px solid #EDD5CC; padding: 22px 0;">
+          <div onClick="{{ toggleFaq2 }}" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 16px; user-select: none;">
+            <span style="font-size: 17px; font-weight: 600; color: #2C1A14;">האם זה מתאים לעור שמן?</span>
+            <span style="font-size: 24px; color: #B06B58; flex-shrink: 0; width: 28px; text-align: center; font-weight: 300; line-height: 1;">{{ faq2Arrow }}</span>
+          </div>
+          <sc-if value="{{ faq2Open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding-top: 14px; font-size: 16px; color: #7A5E58; line-height: 1.75;">כן. נדבר על זה באפיון ואתאים את הטכניקה לסוג העור שלך.</div>
+          </sc-if>
+        </div>
+
+        <div style="border-bottom: 1px solid #EDD5CC; padding: 22px 0;">
+          <div onClick="{{ toggleFaq3 }}" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 16px; user-select: none;">
+            <span style="font-size: 17px; font-weight: 600; color: #2C1A14;">האם זה נראה טבעי גם כשהשיעורות דוהים?</span>
+            <span style="font-size: 24px; color: #B06B58; flex-shrink: 0; width: 28px; text-align: center; font-weight: 300; line-height: 1;">{{ faq3Arrow }}</span>
+          </div>
+          <sc-if value="{{ faq3Open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding-top: 14px; font-size: 16px; color: #7A5E58; line-height: 1.75;">הצבע דוהה בהדרגה לגוון בהיר, לא נשאר קו שחור מוזר. אפשר לרענן בריטאץ' שנתי.</div>
+          </sc-if>
+        </div>
+
+        <div style="border-bottom: 1px solid #EDD5CC; padding: 22px 0;">
+          <div onClick="{{ toggleFaq4 }}" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 16px; user-select: none;">
+            <span style="font-size: 17px; font-weight: 600; color: #2C1A14;">מה אם אני לא אוהבת את התוצאה?</span>
+            <span style="font-size: 24px; color: #B06B58; flex-shrink: 0; width: 28px; text-align: center; font-weight: 300; line-height: 1;">{{ faq4Arrow }}</span>
+          </div>
+          <sc-if value="{{ faq4Open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding-top: 14px; font-size: 16px; color: #7A5E58; line-height: 1.75;">לכן יש אפיון לפני. אף טיפול לא מתחיל בלי שאת רואה ומאשרת את הצורה. המטרה שלי שתצאי מרוצה.</div>
+          </sc-if>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section id="form" style="background: #F5EAE5; padding: 90px 40px;">
+    <div style="max-width: 560px; margin: 0 auto; text-align: center;">
+      <div style="display: inline-block; background: #EDD5CC; color: #8F5344; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 5px 14px; border-radius: 50px; margin-bottom: 20px; text-transform: uppercase;">אפיון חינם</div>
+      <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.25;">רוצה לדעת אם מיקרובליידינג מתאים לך?</h2>
+      <p style="font-size: 17px; color: #7A5E58; line-height: 1.7; margin-bottom: 40px; text-wrap: pretty;">השאירי פרטים ואחזור אלייך תוך 24 שעות. ללא התחייבות.</p>
+
+      <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background: white; border-radius: 20px; padding: 52px 40px; box-shadow: 0 4px 32px rgba(44,26,20,0.1); text-align: center;">
+          <div style="width: 64px; height: 64px; background: #EDD5CC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B06B58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px; color: #2C1A14;">תודה! קיבלתי.</h3>
+          <p style="font-size: 16px; color: #7A5E58; line-height: 1.75;">אחזור אלייך תוך 24 שעות לתיאום שיחה קצרה. מחכה לדבר איתך.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ handleSubmit }}" style="background: white; border-radius: 20px; padding: 48px 40px; box-shadow: 0 4px 32px rgba(44,26,20,0.1);">
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+
+            <div style="text-align: right;">
+              <label style="display: block; font-size: 14px; font-weight: 600; color: #2C1A14; margin-bottom: 8px;">שם מלא</label>
+              <input type="text" value="{{ formName }}" onChange="{{ setName }}" placeholder="לדוגמה: שרה כהן" required="" style="width: 100%; padding: 14px 18px; border: 1.5px solid #EDD5CC; border-radius: 10px; font-size: 16px; color: #2C1A14; background: #FAF6F1; outline: none; direction: rtl; text-align: right; transition: border-color 0.2s;" style-focus="border-color: #B06B58; box-shadow: 0 0 0 3px rgba(176,107,88,0.12);">
+            </div>
+
+            <div style="text-align: right;">
+              <label style="display: block; font-size: 14px; font-weight: 600; color: #2C1A14; margin-bottom: 8px;">טלפון</label>
+              <input type="tel" value="{{ formPhone }}" onChange="{{ setPhone }}" placeholder="05X-XXXXXXX" required="" style="width: 100%; padding: 14px 18px; border: 1.5px solid #EDD5CC; border-radius: 10px; font-size: 16px; color: #2C1A14; background: #FAF6F1; outline: none; direction: rtl; text-align: right; transition: border-color 0.2s;" style-focus="border-color: #B06B58; box-shadow: 0 0 0 3px rgba(176,107,88,0.12);">
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 18px; background: #B06B58; color: white; border: none; border-radius: 50px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px; letter-spacing: 0.2px;" style-hover="background: #8F5344; box-shadow: 0 6px 24px rgba(176,107,88,0.38); transform: translateY(-1px);">
+              השאירי פרטים לאפיון חינם ←
+            </button>
+
+            <p style="font-size: 12px; color: #B8918A; text-align: center;">ללא התחייבות · המידע ישמר בסודיות מלאה</p>
+          </div>
+        </form>
+      </sc-if>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #2C1A14; padding: 44px 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+      <div>
+        <div style="font-size: 20px; font-weight: 800; color: #EDD5CC; letter-spacing: -0.5px;">אילנדית</div>
+        <div style="font-size: 10px; font-weight: 500; color: #7A5E58; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px;">מיקרובליידינג</div>
+      </div>
+      <div style="text-align: center; color: #7A5E58; font-size: 13px; line-height: 1.9;">
+        <div style="color: #B8918A;">ראשון לציון מערב</div>
+        <div>לתיאום: השאירי פרטים בטופס למעלה</div>
+      </div>
+      <div style="color: #4A332C; font-size: 12px;">
+        © 2025 אילנדית · כל הזכויות שמורות
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1080}}">
+class Component extends DCLogic {
+  state = {
+    formName: '',
+    formPhone: '',
+    formSubmitted: false,
+    openFaq: null,
+  };
+
+  renderVals() {
+    const s = this.state;
+    return {
+      formName: s.formName,
+      formPhone: s.formPhone,
+      formSubmitted: s.formSubmitted,
+      notSubmitted: !s.formSubmitted,
+      setName: (e) => this.setState({ formName: e.target.value }),
+      setPhone: (e) => this.setState({ formPhone: e.target.value }),
+      handleSubmit: (e) => {
+        e.preventDefault();
+        if (s.formName && s.formPhone) {
+          this.setState({ formSubmitted: true });
+        }
+      },
+      toggleFaq0: () => this.setState({ openFaq: s.openFaq === 0 ? null : 0 }),
+      toggleFaq1: () => this.setState({ openFaq: s.openFaq === 1 ? null : 1 }),
+      toggleFaq2: () => this.setState({ openFaq: s.openFaq === 2 ? null : 2 }),
+      toggleFaq3: () => this.setState({ openFaq: s.openFaq === 3 ? null : 3 }),
+      toggleFaq4: () => this.setState({ openFaq: s.openFaq === 4 ? null : 4 }),
+      faq0Arrow: s.openFaq === 0 ? '−' : '+',
+      faq1Arrow: s.openFaq === 1 ? '−' : '+',
+      faq2Arrow: s.openFaq === 2 ? '−' : '+',
+      faq3Arrow: s.openFaq === 3 ? '−' : '+',
+      faq4Arrow: s.openFaq === 4 ? '−' : '+',
+      faq0Open: s.openFaq === 0,
+      faq1Open: s.openFaq === 1,
+      faq2Open: s.openFaq === 2,
+      faq3Open: s.openFaq === 3,
+      faq4Open: s.openFaq === 4,
+    };
+  }
+}
+</script>
+</body>
+</html>
